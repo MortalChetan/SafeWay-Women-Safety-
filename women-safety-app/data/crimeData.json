@@ -1,0 +1,110 @@
+{
+  "cities": [
+    { "id": "delhi", "name": "New Delhi", "lat": 28.6139, "lng": 77.2090 },
+    { "id": "mumbai", "name": "Mumbai", "lat": 19.0760, "lng": 72.8777 },
+    { "id": "bangalore", "name": "Bangalore", "lat": 12.9716, "lng": 77.5946 },
+    { "id": "hyderabad", "name": "Hyderabad", "lat": 17.3850, "lng": 78.4867 },
+    { "id": "chennai", "name": "Chennai", "lat": 13.0827, "lng": 80.2707 },
+    { "id": "kolkata", "name": "Kolkata", "lat": 22.5726, "lng": 88.3639 },
+    { "id": "pune", "name": "Pune", "lat": 18.5204, "lng": 73.8567 },
+    { "id": "jaipur", "name": "Jaipur", "lat": 26.9124, "lng": 75.7873 },
+    { "id": "lucknow", "name": "Lucknow", "lat": 26.8467, "lng": 80.9462 },
+    { "id": "agra", "name": "Agra", "lat": 27.1767, "lng": 78.0081 }
+  ],
+  "zones": [
+    { "id": "zone_a", "name": "Downtown", "city": "delhi", "lat": 28.6139, "lng": 77.2090, "crimeRate": 35, "lightingLevel": "high", "crowdLevel": "high", "policePatrol": true, "cctvCoverage": 85 },
+    { "id": "zone_b", "name": "Old Market", "city": "delhi", "lat": 28.6200, "lng": 77.2200, "crimeRate": 72, "lightingLevel": "low", "crowdLevel": "low", "policePatrol": false, "cctvCoverage": 20 },
+    { "id": "zone_c", "name": "University Area", "city": "delhi", "lat": 28.6050, "lng": 77.2150, "crimeRate": 20, "lightingLevel": "high", "crowdLevel": "high", "policePatrol": true, "cctvCoverage": 90 },
+    { "id": "zone_d", "name": "Industrial Zone", "city": "delhi", "lat": 28.6300, "lng": 77.1900, "crimeRate": 85, "lightingLevel": "low", "crowdLevel": "low", "policePatrol": false, "cctvCoverage": 10 },
+    { "id": "zone_e", "name": "Park Area", "city": "delhi", "lat": 28.6100, "lng": 77.2300, "crimeRate": 45, "lightingLevel": "medium", "crowdLevel": "medium", "policePatrol": false, "cctvCoverage": 50 },
+    { "id": "zone_f", "name": "Mall Road", "city": "delhi", "lat": 28.6080, "lng": 77.2020, "crimeRate": 15, "lightingLevel": "high", "crowdLevel": "high", "policePatrol": true, "cctvCoverage": 95 },
+    { "id": "zone_g", "name": "Backstreet Lane", "city": "delhi", "lat": 28.6250, "lng": 77.2100, "crimeRate": 90, "lightingLevel": "low", "crowdLevel": "low", "policePatrol": false, "cctvCoverage": 5 },
+    { "id": "zone_h", "name": "Metro Station", "city": "delhi", "lat": 28.6170, "lng": 77.2080, "crimeRate": 25, "lightingLevel": "high", "crowdLevel": "high", "policePatrol": true, "cctvCoverage": 98 },
+    { "id": "zone_i", "name": "Andheri West", "city": "mumbai", "lat": 19.1364, "lng": 72.8296, "crimeRate": 40, "lightingLevel": "medium", "crowdLevel": "high", "policePatrol": true, "cctvCoverage": 70 },
+    { "id": "zone_j", "name": "Dharavi", "city": "mumbai", "lat": 19.0417, "lng": 72.8530, "crimeRate": 78, "lightingLevel": "low", "crowdLevel": "medium", "policePatrol": false, "cctvCoverage": 15 },
+    { "id": "zone_k", "name": "Bandra", "city": "mumbai", "lat": 19.0596, "lng": 72.8295, "crimeRate": 22, "lightingLevel": "high", "crowdLevel": "high", "policePatrol": true, "cctvCoverage": 88 },
+    { "id": "zone_l", "name": "MG Road", "city": "bangalore", "lat": 12.9762, "lng": 77.6033, "crimeRate": 18, "lightingLevel": "high", "crowdLevel": "high", "policePatrol": true, "cctvCoverage": 92 },
+    { "id": "zone_m", "name": "Electronic City", "city": "bangalore", "lat": 12.8399, "lng": 77.6770, "crimeRate": 30, "lightingLevel": "high", "crowdLevel": "high", "policePatrol": true, "cctvCoverage": 80 },
+    { "id": "zone_n", "name": "Shivaji Nagar", "city": "pune", "lat": 18.5314, "lng": 73.8446, "crimeRate": 48, "lightingLevel": "medium", "crowdLevel": "medium", "policePatrol": false, "cctvCoverage": 45 },
+    { "id": "zone_o", "name": "Charminar Area", "city": "hyderabad", "lat": 17.3616, "lng": 78.4747, "crimeRate": 65, "lightingLevel": "low", "crowdLevel": "medium", "policePatrol": false, "cctvCoverage": 30 }
+  ],
+  "incidents": [
+    { "id": "inc_001", "zone": "zone_b", "type": "Harassment", "severity": "High", "time": "22:30", "date": "2024-12-20", "description": "Street harassment reported near Old Market gate", "resolved": false },
+    { "id": "inc_002", "zone": "zone_d", "type": "Stalking", "severity": "High", "time": "21:00", "date": "2024-12-19", "description": "Woman followed from Industrial Zone bus stop", "resolved": false },
+    { "id": "inc_003", "zone": "zone_g", "type": "Theft", "severity": "Medium", "time": "20:15", "date": "2024-12-18", "description": "Bag snatching reported on Backstreet Lane", "resolved": true },
+    { "id": "inc_004", "zone": "zone_e", "type": "Poor Lighting", "severity": "Low", "time": "19:45", "date": "2024-12-17", "description": "Street lights non-functional in Park Area", "resolved": false },
+    { "id": "inc_005", "zone": "zone_b", "type": "Assault", "severity": "High", "time": "23:00", "date": "2024-12-16", "description": "Physical altercation reported near market", "resolved": true },
+    { "id": "inc_006", "zone": "zone_j", "type": "Harassment", "severity": "Medium", "time": "20:00", "date": "2024-12-15", "description": "Verbal harassment in Dharavi transit area", "resolved": false },
+    { "id": "inc_007", "zone": "zone_g", "type": "Unsafe Road", "severity": "High", "time": "18:30", "date": "2024-12-14", "description": "No CCTV, completely dark after 7 PM", "resolved": false },
+    { "id": "inc_008", "zone": "zone_o", "type": "Stalking", "severity": "High", "time": "21:30", "date": "2024-12-13", "description": "Group following women near Charminar", "resolved": false },
+    { "id": "inc_009", "zone": "zone_d", "type": "Theft", "severity": "Medium", "time": "17:00", "date": "2024-12-12", "description": "Mobile snatching near Industrial Zone", "resolved": true },
+    { "id": "inc_010", "zone": "zone_e", "type": "Suspicious Activity", "severity": "Medium", "time": "22:00", "date": "2024-12-11", "description": "Suspicious persons loitering in park", "resolved": false },
+    { "id": "inc_011", "zone": "zone_b", "type": "Harassment", "severity": "High", "time": "23:30", "date": "2024-12-10", "description": "Late night harassment near market alley", "resolved": false },
+    { "id": "inc_012", "zone": "zone_n", "type": "Poor Lighting", "severity": "Low", "time": "20:30", "date": "2024-12-09", "description": "Shivaji Nagar underpass has no lights", "resolved": false },
+    { "id": "inc_013", "zone": "zone_j", "type": "Assault", "severity": "High", "time": "22:15", "date": "2024-12-08", "description": "Attempted robbery in Dharavi", "resolved": true },
+    { "id": "inc_014", "zone": "zone_g", "type": "Stalking", "severity": "High", "time": "21:45", "date": "2024-12-07", "description": "Woman followed on foot for 15 minutes", "resolved": false },
+    { "id": "inc_015", "zone": "zone_d", "type": "Unsafe Road", "severity": "Medium", "time": "19:00", "date": "2024-12-06", "description": "Broken footpath, poor visibility", "resolved": false },
+    { "id": "inc_016", "zone": "zone_e", "type": "Harassment", "severity": "Medium", "time": "20:45", "date": "2024-12-05", "description": "Eve-teasing reported in park area", "resolved": true },
+    { "id": "inc_017", "zone": "zone_o", "type": "Theft", "severity": "High", "time": "22:00", "date": "2024-12-04", "description": "Chain snatching near Charminar", "resolved": false },
+    { "id": "inc_018", "zone": "zone_b", "type": "Suspicious Activity", "severity": "Medium", "time": "21:00", "date": "2024-12-03", "description": "Unknown men blocking alley entrance", "resolved": false },
+    { "id": "inc_019", "zone": "zone_j", "type": "Poor Lighting", "severity": "Low", "time": "18:00", "date": "2024-12-02", "description": "Power outage in Dharavi sector", "resolved": true },
+    { "id": "inc_020", "zone": "zone_g", "type": "Assault", "severity": "High", "time": "23:00", "date": "2024-12-01", "description": "Attempted physical assault, escaped safely", "resolved": true },
+    { "id": "inc_021", "zone": "zone_d", "type": "Harassment", "severity": "High", "time": "20:00", "date": "2024-11-30", "description": "Harassment near factory exit gate", "resolved": false },
+    { "id": "inc_022", "zone": "zone_n", "type": "Stalking", "severity": "Medium", "time": "19:30", "date": "2024-11-29", "description": "Being followed near bus stop", "resolved": false },
+    { "id": "inc_023", "zone": "zone_e", "type": "Theft", "severity": "Medium", "time": "17:45", "date": "2024-11-28", "description": "Wallet snatching near park entrance", "resolved": true },
+    { "id": "inc_024", "zone": "zone_b", "type": "Unsafe Road", "severity": "Low", "time": "21:15", "date": "2024-11-27", "description": "Broken street lights, road hazard", "resolved": false },
+    { "id": "inc_025", "zone": "zone_j", "type": "Harassment", "severity": "High", "time": "22:30", "date": "2024-11-26", "description": "Late night harassment in transit zone", "resolved": false },
+    { "id": "inc_026", "zone": "zone_o", "type": "Suspicious Activity", "severity": "Medium", "time": "20:00", "date": "2024-11-25", "description": "Group of men blocking main road", "resolved": false },
+    { "id": "inc_027", "zone": "zone_g", "type": "Theft", "severity": "High", "time": "21:00", "date": "2024-11-24", "description": "Mobile phone snatched by motorcycle", "resolved": true },
+    { "id": "inc_028", "zone": "zone_d", "type": "Poor Lighting", "severity": "Low", "time": "19:00", "date": "2024-11-23", "description": "Industrial zone roads have no streetlights", "resolved": false },
+    { "id": "inc_029", "zone": "zone_b", "type": "Assault", "severity": "High", "time": "23:45", "date": "2024-11-22", "description": "Woman attacked near market back lane", "resolved": true },
+    { "id": "inc_030", "zone": "zone_e", "type": "Stalking", "severity": "Medium", "time": "20:30", "date": "2024-11-21", "description": "Person following woman through park", "resolved": false },
+    { "id": "inc_031", "zone": "zone_n", "type": "Harassment", "severity": "High", "time": "22:00", "date": "2024-11-20", "description": "Night harassment near Shivaji Nagar", "resolved": false },
+    { "id": "inc_032", "zone": "zone_j", "type": "Unsafe Road", "severity": "Medium", "time": "18:30", "date": "2024-11-19", "description": "Unlit underpass, dangerous at night", "resolved": false }
+  ],
+  "routes": {
+    "safest": {
+      "name": "Safest Route",
+      "path": ["Downtown", "Mall Road", "Metro Station", "University Area"],
+      "distance": "4.2 km",
+      "duration": "18 min",
+      "safetyScore": 88,
+      "zones": ["zone_a", "zone_f", "zone_h", "zone_c"],
+      "highlights": ["Well-lit roads", "CCTV coverage 90%+", "Police patrol active", "Crowded streets"]
+    },
+    "fastest": {
+      "name": "Fastest Route",
+      "path": ["Downtown", "Old Market", "Backstreet Lane", "University Area"],
+      "distance": "2.8 km",
+      "duration": "10 min",
+      "safetyScore": 32,
+      "zones": ["zone_a", "zone_b", "zone_g", "zone_c"],
+      "highlights": ["Poorly lit areas", "Low CCTV coverage", "No police patrol", "Isolated roads"]
+    },
+    "balanced": {
+      "name": "Balanced Route",
+      "path": ["Downtown", "Park Area", "Metro Station", "University Area"],
+      "distance": "3.5 km",
+      "duration": "14 min",
+      "safetyScore": 65,
+      "zones": ["zone_a", "zone_e", "zone_h", "zone_c"],
+      "highlights": ["Mixed lighting", "Some CCTV", "Moderate crowd"]
+    }
+  },
+  "emergencyContacts": [
+    { "id": "ec_1", "name": "Police Emergency", "number": "100", "type": "emergency" },
+    { "id": "ec_2", "name": "Women Helpline", "number": "1091", "type": "emergency" },
+    { "id": "ec_3", "name": "Ambulance", "number": "108", "type": "emergency" },
+    { "id": "ec_4", "name": "National Emergency", "number": "112", "type": "emergency" }
+  ],
+  "stats": {
+    "totalIncidents": 32,
+    "resolvedIncidents": 11,
+    "activeAlerts": 21,
+    "safeZones": 6,
+    "dangerZones": 4,
+    "sosAlertsThisMonth": 14,
+    "communityReportsThisMonth": 28,
+    "avgResponseTime": "8 min"
+  }
+}

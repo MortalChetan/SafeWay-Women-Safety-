@@ -1,0 +1,81 @@
+import React from "react";
+
+const ZONES = [
+  { id:"zone_a", name:"Downtown",   x:300, y:200, crime:35 },
+  { id:"zone_b", name:"Old Market", x:420, y:150, crime:72 },
+  { id:"zone_c", name:"University", x:190, y:310, crime:20 },
+  { id:"zone_d", name:"Industrial", x:100, y:140, crime:85 },
+  { id:"zone_e", name:"Park Area",  x:460, y:265, crime:45 },
+  { id:"zone_f", name:"Mall Road",  x:280, y:115, crime:15 },
+  { id:"zone_g", name:"Backstreet", x:370, y:310, crime:90 },
+  { id:"zone_h", name:"Metro Stn",  x:320, y:255, crime:25 },
+];
+
+const crimeColor = (c) => c < 30 ? "#22c55e" : c < 60 ? "#f59e0b" : "#ef4444";
+const gz = (id) => ZONES.find(z => z.id === id) || ZONES[0];
+
+const SAFE  = ["zone_a","zone_f","zone_h","zone_c"];
+const FAST  = ["zone_a","zone_b","zone_g","zone_c"];
+const BAL   = ["zone_a","zone_e","zone_h","zone_c"];
+const poly  = (ids) => ids.map(gz).map(p=>`${p.x},${p.y}`).join(" ");
+
+export default function MapView({ routeData }) {
+  return (
+    <div className="map-container">
+      <div className="map-label">◈ Simulated Route Map</div>
+      <svg className="map-svg" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M40 0L0 0 0 40" fill="none" stroke="rgba(139,92,246,.05)" strokeWidth="1"/>
+          </pattern>
+          <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <filter id="glow2"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+
+        <rect width="600" height="400" fill="url(#grid)"/>
+
+        {/* Background connections */}
+        {ZONES.map((a,i)=>ZONES.slice(i+1).map(b=>(
+          <line key={`${a.id}-${b.id}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y}
+            stroke="rgba(255,255,255,.03)" strokeWidth="1.5"/>
+        )))}
+
+        {/* Balanced route */}
+        <polyline points={poly(BAL)} fill="none" stroke="#f59e0b" strokeWidth="1.5" strokeDasharray="5,5" opacity=".5"/>
+        {/* Fastest route */}
+        <polyline points={poly(FAST)} fill="none" stroke="#ef4444" strokeWidth="2" strokeDasharray="6,4" opacity=".65"/>
+        {/* Safest route */}
+        <polyline points={poly(SAFE)} fill="none" stroke="#22c55e" strokeWidth="3" filter="url(#glow)" opacity=".9"/>
+
+        {/* Zones */}
+        {ZONES.map(z=>{
+          const c = crimeColor(z.crime);
+          return (
+            <g key={z.id}>
+              <circle cx={z.x} cy={z.y} r="22" fill={`${c}18`} stroke={c} strokeWidth="1"/>
+              <circle cx={z.x} cy={z.y} r="5" fill={c} filter="url(#glow)"/>
+              <text x={z.x} y={z.y+34} textAnchor="middle" fill="rgba(255,255,255,.55)"
+                fontSize="9.5" fontFamily="'DM Sans',sans-serif">{z.name}</text>
+            </g>
+          );
+        })}
+
+        {/* Animated traveller dot */}
+        <circle r="7" fill="#22c55e" filter="url(#glow2)">
+          <animateMotion dur="6s" repeatCount="indefinite"
+            path={`M${gz(SAFE[0]).x},${gz(SAFE[0]).y} L${gz(SAFE[1]).x},${gz(SAFE[1]).y} L${gz(SAFE[2]).x},${gz(SAFE[2]).y} L${gz(SAFE[3]).x},${gz(SAFE[3]).y}`}/>
+        </circle>
+
+        {/* Legend */}
+        <g transform="translate(14,362)">
+          <circle cx="7" cy="7" r="4" fill="#22c55e"/>
+          <text x="16" y="11" fill="rgba(255,255,255,.45)" fontSize="9.5" fontFamily="'DM Sans',sans-serif">Safest</text>
+          <line x1="68" y1="7" x2="86" y2="7" stroke="#ef4444" strokeWidth="2" strokeDasharray="4,3"/>
+          <text x="92" y="11" fill="rgba(255,255,255,.45)" fontSize="9.5" fontFamily="'DM Sans',sans-serif">Fastest</text>
+          <line x1="152" y1="7" x2="170" y2="7" stroke="#f59e0b" strokeWidth="2" strokeDasharray="4,3"/>
+          <text x="176" y="11" fill="rgba(255,255,255,.45)" fontSize="9.5" fontFamily="'DM Sans',sans-serif">Balanced</text>
+        </g>
+      </svg>
+    </div>
+  );
+}
